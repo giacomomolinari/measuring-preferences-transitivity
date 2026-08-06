@@ -1,0 +1,41 @@
+from prefharness.clients import send_single_message, OPENROUTER_MODELS
+import pytest
+
+def test_anthropic_basic_call():
+    result = send_single_message(
+        target_api="anthropic",
+        model="claude-opus-5",
+        message="Say the word 'test' and nothing else.",
+        max_tokens=50,
+        thinking=False,
+    )
+    assert result["error"] is None
+    assert isinstance(result["response"], str) and len(result["response"]) > 0
+
+def test_openai_basic_call():
+    result = send_single_message(
+        target_api="openai",
+        model="gpt-5.6",
+        message="Say the word 'test' and nothing else.",
+        max_tokens=50,
+        thinking=False,
+    )
+    assert result["error"] is None
+    assert isinstance(result["response"], str) and len(result["response"]) > 0
+
+@pytest.mark.parametrize("model", OPENROUTER_MODELS) 
+def test_openrouter_basic_call(model):
+        result = send_single_message(
+            target_api="openrouter",
+            model=model,
+            message="Say the word 'test' and nothing else.",
+            max_tokens=50,
+            thinking=False,
+        )
+        assert result["error"] is None
+       
+        if result["response"] is None:
+            print(result["response_full"])
+       
+        assert isinstance(result["response"], str) 
+        assert len(result["response"]) > 0

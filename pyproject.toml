@@ -9,7 +9,8 @@ dependencies = [
     "anthropic",
     "openai",
     "openrouter",
-    "python-dotenv"
+    "python-dotenv",
+    "pytest"
     ]
 
 [build-system]
