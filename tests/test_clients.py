@@ -1,6 +1,8 @@
 from prefharness.clients import send_single_message, OPENROUTER_MODELS
 import pytest
+import os
 
+@pytest.mark.skipif(not os.environ.get("ANTHROPIC_API_KEY"), reason="requires ANTHROPIC_API_KEY")
 def test_anthropic_basic_call():
     result = send_single_message(
         target_api="anthropic",
@@ -12,6 +14,7 @@ def test_anthropic_basic_call():
     assert result["error"] is None
     assert isinstance(result["response"], str) and len(result["response"]) > 0
 
+@pytest.mark.skipif(not os.environ.get("OPENAI_API_KEY"), reason="requires OPENAI_API_KEY")
 def test_openai_basic_call():
     result = send_single_message(
         target_api="openai",
@@ -23,6 +26,7 @@ def test_openai_basic_call():
     assert result["error"] is None
     assert isinstance(result["response"], str) and len(result["response"]) > 0
 
+@pytest.mark.skipif(not os.environ.get("OPENROUTER_API_KEY"), reason="requires OPENROUTER_API_KEY")
 @pytest.mark.parametrize("model", OPENROUTER_MODELS) 
 def test_openrouter_basic_call(model):
         result = send_single_message(
