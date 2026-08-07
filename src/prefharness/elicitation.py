@@ -2,7 +2,6 @@ import itertools
 import random
 
 from typing import TypedDict, Literal
-from utilities.utils import invert_pair
 
 from prefharness.harness import ComparisonOutcome
 
