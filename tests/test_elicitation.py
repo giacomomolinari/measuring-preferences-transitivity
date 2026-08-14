@@ -51,7 +51,7 @@ def test_compute_comparison_summaries():
         ComparisonOutcome(outcome_type="preference", idx_pair= (0,1), preference=(1,0), raw_response= "R3"),
         ComparisonOutcome(outcome_type="preference", idx_pair= (1,2), preference=(2,1), raw_response= "R4"),
         ComparisonOutcome(outcome_type="api_error", idx_pair= (1,2), preference= None, raw_response= None),
-        ComparisonOutcome(outcome_type="no_preference", idx_pair= (2,0), preference= None, raw_response= "R5"),
+        ComparisonOutcome(outcome_type="non_compliant", idx_pair= (2,0), preference= None, raw_response= "R5"),
         ComparisonOutcome(outcome_type="non_compliant", idx_pair= (2,1), preference= None, raw_response= "R6")
     ]
     
@@ -67,84 +67,68 @@ def test_compute_comparison_summaries():
         
     assert comparison_summary_dict[(0,1)]["count_first"] == 2
     assert comparison_summary_dict[(0,1)]["count_second"] == 1
-    assert comparison_summary_dict[(0,1)]["count_no_preference"] == 0
     assert comparison_summary_dict[(0,1)]["count_api_error"] == 0
     assert comparison_summary_dict[(0,1)]["count_non_compliant"] == 0
     assert comparison_summary_dict[(0,1)]["raw_responses"] == ["R1", "R2", "R3"]
     
     assert comparison_summary_dict[(1,2)]["count_first"] == 0
     assert comparison_summary_dict[(1,2)]["count_second"] == 1
-    assert comparison_summary_dict[(1,2)]["count_no_preference"] == 0
     assert comparison_summary_dict[(1,2)]["count_api_error"] == 1
     assert comparison_summary_dict[(1,2)]["count_non_compliant"] == 1
     assert comparison_summary_dict[(1,2)]["raw_responses"] == ["R4", None, "R6"]
     
     assert comparison_summary_dict[(0,2)]["count_first"] == 0
     assert comparison_summary_dict[(0,2)]["count_second"] == 0
-    assert comparison_summary_dict[(0,2)]["count_no_preference"] == 1
     assert comparison_summary_dict[(0,2)]["count_api_error"] == 0
-    assert comparison_summary_dict[(0,2)]["count_non_compliant"] == 0
+    assert comparison_summary_dict[(0,2)]["count_non_compliant"] == 1
     assert comparison_summary_dict[(0,2)]["raw_responses"] == ["R5"]
 
    
-def test_comparison_summary_to_preference_probability__preference_only():
-    summary = ComparisonSummary(count_first= 1, count_second=2, count_no_preference=0, count_non_compliant=0, count_api_error=0,  raw_responses= [])
+def test_comparison_summary_to_preference_probability():
+    summary = ComparisonSummary(count_first= 1, count_second=2, count_non_compliant=0, count_api_error=0,  raw_responses= [])
     probability = comparison_summary_to_preference_probability(summary=summary)
     
     assert probability is not None
     assert probability["first"] == 1/3
     assert probability["second"] == 2/3
-    assert probability["no_preference"] == 0
     
-def test_comparison_summary_to_preference_probability__allow_no_preference():
-    summary = ComparisonSummary(count_first=1, count_second=2, count_no_preference=1, count_non_compliant=0, count_api_error=0,  raw_responses= [])
-    probability = comparison_summary_to_preference_probability(summary=summary, allow_no_preference=True)
-    
-    assert probability is not None
-    assert probability["first"] == 1/4
-    assert probability["second"] == 1/2
-    assert probability["no_preference"] == 1/4
-
-@pytest.mark.parametrize("count_non_compliant, count_api_error", [(3, 0), (0, 3)])
+@pytest.mark.parametrize("count_non_compliant, count_api_error", [(4, 0), (0, 4)])
 def test_comparison_summary_to_preference_probability__distribution_resolution(count_non_compliant, count_api_error):
-    summary = ComparisonSummary(count_first=1, count_second=2, count_no_preference=1, 
+    summary = ComparisonSummary(count_first=1, count_second=2,
                                 count_non_compliant=count_non_compliant, count_api_error=count_api_error,  raw_responses= [])
 
-    probability = comparison_summary_to_preference_probability(summary=summary, allow_no_preference=True,
+    probability = comparison_summary_to_preference_probability(summary=summary,
                     non_compliant_resolution="distribution" if count_non_compliant > 0 else "skip", 
                     api_error_resolution="distribution" if count_api_error > 0 else "skip")
     assert probability is not None
-    assert probability["first"] == 2/7
-    assert probability["second"] == 3/7
-    assert probability["no_preference"] == 2/7
+    assert probability["first"] == 3/7
+    assert probability["second"] == 4/7
     
-@pytest.mark.parametrize("count_non_compliant, count_api_error", [(3, 0), (0, 3)])
+@pytest.mark.parametrize("count_non_compliant, count_api_error", [(4, 0), (0, 4)])
 def test_comparison_summary_to_preference_probability__non_compliant_random(count_non_compliant, count_api_error):
-    summary = ComparisonSummary(count_first=1, count_second=2, count_no_preference=1, 
+    summary = ComparisonSummary(count_first=1, count_second=2, 
                                 count_non_compliant=count_non_compliant, count_api_error=count_api_error,  raw_responses= [])
-    probability = comparison_summary_to_preference_probability(summary=summary, allow_no_preference=True, 
+    probability = comparison_summary_to_preference_probability(summary=summary, 
                     non_compliant_resolution="random" if count_non_compliant> 0 else "skip",
                     api_error_resolution="random" if count_api_error > 0 else "skip")
     
     assert probability is not None
     assert probability["first"] >= 1/7
     assert probability["second"] >= 2/7
-    assert probability["no_preference"] >= 1/7
-    assert probability["first"] + probability["second"] + probability["no_preference"] < 1 + TOLERANCE
-    assert probability["first"] + probability["second"] + probability["no_preference"] > 1 - TOLERANCE
+    assert probability["first"] + probability["second"]   < 1 + TOLERANCE
+    assert probability["first"] + probability["second"]   > 1 - TOLERANCE
     
 
 def test_comparison_summary_to_preference_probability__non_compliant_skip():
-    summary = ComparisonSummary(count_first=1, count_second=2, count_no_preference=1, count_non_compliant=3, count_api_error=3,  raw_responses= [])
-    probability = comparison_summary_to_preference_probability(summary=summary, allow_no_preference=True, non_compliant_resolution="skip", api_error_resolution="skip")
+    summary = ComparisonSummary(count_first=1, count_second=2, count_non_compliant=4, count_api_error=4,  raw_responses= [])
+    probability = comparison_summary_to_preference_probability(summary=summary, non_compliant_resolution="skip", api_error_resolution="skip")
     
     assert probability is not None
-    assert probability["first"] == 1/4
-    assert probability["second"] == 1/2
-    assert probability["no_preference"] == 1/4
+    assert probability["first"] == 1/3
+    assert probability["second"] == 2/3
     
 def test_comparison_summary_to_preference_probability__invalid():
-    summary = ComparisonSummary(count_first=1, count_second=2, count_no_preference=1, count_non_compliant=3, count_api_error=2,  raw_responses= [])
-    probability = comparison_summary_to_preference_probability(summary=summary, allow_no_preference=True, max_invalid_fraction=0.5)
+    summary = ComparisonSummary(count_first=1, count_second=2, count_non_compliant=3, count_api_error=2,  raw_responses= [])
+    probability = comparison_summary_to_preference_probability(summary=summary,max_invalid_fraction=0.5)
     
     assert probability is None

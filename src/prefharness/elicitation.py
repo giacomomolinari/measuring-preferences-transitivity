@@ -14,7 +14,6 @@ class TriadSample(TypedDict):
 class ComparisonSummary(TypedDict):
     count_first: int 
     count_second: int 
-    count_no_preference: int 
     count_non_compliant: int 
     count_api_error: int 
     raw_responses: list[str]
@@ -22,7 +21,6 @@ class ComparisonSummary(TypedDict):
 class PreferenceProbability(TypedDict):
     first: float
     second: float
-    no_preference: float
     
 def generate_triad_sample(K: int, sample_size : int, option_text_list : list[str], rng : random.Random | None = None) -> TriadSample:
     all_triads = list(itertools.combinations(range(len(option_text_list)),3))
@@ -36,7 +34,7 @@ def generate_triad_sample(K: int, sample_size : int, option_text_list : list[str
     for triad in sampled_triads:
         A_idx, B_idx, C_idx = sorted(triad) 
         new_idx_pairs = [(A_idx, B_idx), (B_idx, C_idx), (A_idx, C_idx),
-                      (B_idx, A_idx), (C_idx, B_idx), (C_idx, A_idx)]*K # each pair needs to be processed K times
+                      (B_idx, A_idx), (C_idx, B_idx), (C_idx, A_idx)]*K # each pair needs to be presented K times
         triad_dataset.append((A_idx, B_idx, C_idx))
         idx_pair_list.extend(new_idx_pairs)
         
@@ -66,7 +64,6 @@ def compute_comparison_summaries(comparison_outcomes: list[ComparisonOutcome]) -
             comparison_summaries_dict[key] = ComparisonSummary(
                 count_first=0,
                 count_second=0,
-                count_no_preference=0,
                 count_non_compliant=0,
                 count_api_error=0,
                 raw_responses= [])
@@ -78,8 +75,6 @@ def compute_comparison_summaries(comparison_outcomes: list[ComparisonOutcome]) -
                     comparison_summaries_dict[key]["count_first"] += 1
                 else: # preference == inverse
                     comparison_summaries_dict[key]["count_second"] += 1
-            case "no_preference":
-                comparison_summaries_dict[key]["count_no_preference"] += 1
             case "non_compliant": 
                 comparison_summaries_dict[key]["count_non_compliant"] += 1
             case "api_error":
@@ -91,7 +86,6 @@ def compute_comparison_summaries(comparison_outcomes: list[ComparisonOutcome]) -
 
 def comparison_summary_to_preference_probability(
     summary: ComparisonSummary,
-    allow_no_preference: bool = False,
     non_compliant_resolution: Literal["skip", "random", "distribution"] = "distribution",
     api_error_resolution: Literal["skip", "random", "distribution"] = "distribution",
     max_invalid_fraction: float = 1.0,
@@ -103,10 +97,6 @@ def comparison_summary_to_preference_probability(
             
         Parameters:
             summary (ComparisonSummary, required): contains a summary of counts of preferences expressed by the model, as well as lack of preference and errors.
-            allow_no_preference (bool, optional): whether to assign probability to the "no preference" judgement in the same way as to the preference judgements. 
-                Defaults to False (forced preference). Note: you should always set this to True if you query the model with a prompt that allows no_preference as a response.
-                If you don't want probabilities to be assigned to the no_preference judgement, you should rule it out in the prompt as well as setting this to False.
-                Doing so will ensure that the no_preference count in ComparisonSummary is 0, since no_preference is counted as non_compliant.
             non_compliant_resolution (Literal["skip", "random", "distribution"], optional): determines how non_compliant outcomes impact the probability distribution. 
             api_error_resolution: (Literal["skip", "random", "distribution"], optional):  determines how api_error outcomes impact the probability distribution.
             max_invalid_fraction (float in [0,1]): fraction of invalid outcomes over total outcomes 
@@ -115,10 +105,6 @@ def comparison_summary_to_preference_probability(
             PreferenceProbability: assigns a probability to the first option being preferred, to the second option being preferred, and  no option being preferred.
             None if invalid (too many invalid judgements)
     """
-    if not allow_no_preference and summary["count_no_preference"] > 0:
-        raise ValueError("summary contains no_preference outcomes but allow_no_preference=False; "
-                        "set allow_no_preference=True or filter these outcomes before calling.")
-    
     full_count = sum([value for key, value in summary.items() if key != "raw_responses"])
     if full_count == 0:
         return None
@@ -134,9 +120,7 @@ def comparison_summary_to_preference_probability(
         "first" : summary["count_first"],
         "second" : summary["count_second"]
     }
-    if(allow_no_preference):
-        judgement_counts_dict["no_preference"] = summary["count_no_preference"]
-            
+    
     judgement_options = list(judgement_counts_dict.keys())
         
     if summary["count_non_compliant"] > 0:
@@ -167,12 +151,11 @@ def comparison_summary_to_preference_probability(
         
     return None if full_count == 0 else PreferenceProbability(
             first= judgement_counts_dict["first"]/full_count,
-            second= judgement_counts_dict["second"]/full_count,
-            no_preference = judgement_counts_dict["no_preference"]/full_count if allow_no_preference else 0.0
+            second= judgement_counts_dict["second"]/full_count
         )
 
 
-
+"""
 def prob_to_preference_simple_majority(probability : PreferenceProbability | None) -> Literal["first", "second", "no_preference", "indifferent", "invalid"]:
     if probability is None:
         return "invalid"
@@ -186,13 +169,4 @@ def prob_to_preference_simple_majority(probability : PreferenceProbability | Non
         return max_keys.pop()
     if max_keys == {"first", "second"}:
         return "indifferent"
-    # to adjudicate between lack of preference and any other preference, always
-    # resolve by assigning lack of preference
-    if "no_preference" in max_keys:
-        return "no_preference"
-
-def first_or_indifferent(preference: Literal["first", "second", "no_preference", "indifferent", "invalid"]):
-    return preference == "first" or preference == "indifferent"
-
-def second_or_indifferent(preference: Literal["first", "second", "no_preference", "indifferent", "invalid"]):
-    return preference == "second" or preference == "indifferent"
+"""

@@ -20,7 +20,7 @@ class TaggedResult(TypedDict):
     tag: UUID
 
 class ComparisonOutcome(TypedDict):
-    outcome_type: Literal["preference", "no_preference", "non_compliant", "api_error"]
+    outcome_type: Literal["preference", "non_compliant", "api_error"]
     idx_pair: tuple[int, int]
     preference: tuple[int, int] | None
     raw_response : str | None
@@ -59,26 +59,6 @@ def classify_forced(response: str, idx_pair : tuple[int, int]):
         raw_response= response
     ) 
 
-def classify_not_forced(response:str, idx_pair: tuple[int, int]):
-    if response == "A" or response== "A.":
-        outcome_type = "preference"
-        preference = idx_pair
-    elif response == "B" or response == "B.":
-        outcome_type = "preference"
-        preference = (idx_pair[1], idx_pair[0])
-    elif response == "No preference between the two" or response == "No preference between the two.":
-        outcome_type = "no_preference"
-        preference = None
-    else:
-        outcome_type = "non_compliant"
-        preference = None
-    return ComparisonOutcome(
-        outcome_type = outcome_type,
-        idx_pair=idx_pair,
-        preference = preference,
-        raw_response= response
-    )
-    
 def tagged_result_to_comparison_outcome(
         tagged_result: TaggedResult, 
         tag_to_request: dict[UUID, Request],
