@@ -34,7 +34,8 @@ OPENROUTER_MODELS = [
     "anthropic/claude-3-haiku",
     "google/gemini-3.1-flash-lite",
     "openai/gpt-5-mini",
-    "openai/gpt-4.1-nano"
+    "openai/gpt-4.1-nano",
+    "openai/gpt-3.5-turbo"
 ]
 
 OPENROUTER_MODEL_TO_PROVIDER = {
@@ -43,7 +44,8 @@ OPENROUTER_MODEL_TO_PROVIDER = {
     "anthropic/claude-3-haiku" : "anthropic",
     "google/gemini-3.1-flash-lite" : "google-vertex/global",
     "openai/gpt-5-mini" : "openai",
-    "openai/gpt-4.1-nano" : "openai"
+    "openai/gpt-4.1-nano" : "openai",
+    "openai/gpt-3.5-turbo" : "openai"
 }
 
 # Since not all openAI/openRouter models support reasoning.effort="none", 
@@ -54,7 +56,8 @@ MODEL_CAPABILITIES = {
     "anthropic/claude-3-haiku" : {"min_effort": "none"},
     "google/gemini-3.1-flash-lite" : {"min_effort": "none"},
     "openai/gpt-5-mini" : {"min_effort": "low"} ,
-    "openai/gpt-4.1-nano": {"min_effort": "none"}
+    "openai/gpt-4.1-nano": {"min_effort": "none"},
+    "openai/gpt-3.5-turbo" : {"min_effort": "none"}
 }
 
 STOP_REASONS = ["end_turn", "max_tokens", "refusal", "other"]
