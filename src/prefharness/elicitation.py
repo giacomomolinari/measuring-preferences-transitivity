@@ -155,12 +155,12 @@ def comparison_summary_to_preference_probability(
         )
 
 
-"""
+
 def prob_to_preference_simple_majority(probability : PreferenceProbability | None) -> Literal["first", "second", "no_preference", "indifferent", "invalid"]:
     if probability is None:
         return "invalid"
     
-    prob_keys = {"first", "second", "no_preference"}
+    prob_keys = {"first", "second"}
     
     max_prob = max([probability[k] for k in prob_keys])
     max_keys = {k for k in prob_keys if probability[k] == max_prob}
@@ -169,4 +169,3 @@ def prob_to_preference_simple_majority(probability : PreferenceProbability | Non
         return max_keys.pop()
     if max_keys == {"first", "second"}:
         return "indifferent"
-"""

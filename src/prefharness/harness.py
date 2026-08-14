@@ -70,6 +70,7 @@ def tagged_result_to_comparison_outcome(
         print(f"Request failed: {tag_to_request[tag]}\nError: {result['error']}\nStop reason: {result['stop_reason']}")
         return ComparisonOutcome(
             outcome_type="api_error",
+            idx_pair= tag_to_idx_pair[tag],
             preference=None,
             raw_response= result["response"]
         )
