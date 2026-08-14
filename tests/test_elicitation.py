@@ -92,7 +92,6 @@ def test_comparison_summary_to_preference_probability__preference_only():
     probability = comparison_summary_to_preference_probability(summary=summary)
     
     assert probability is not None
-    assert probability["is_valid"]
     assert probability["first"] == 1/3
     assert probability["second"] == 2/3
     assert probability["no_preference"] == 0
@@ -102,7 +101,6 @@ def test_comparison_summary_to_preference_probability__allow_no_preference():
     probability = comparison_summary_to_preference_probability(summary=summary, allow_no_preference=True)
     
     assert probability is not None
-    assert probability["is_valid"]
     assert probability["first"] == 1/4
     assert probability["second"] == 1/2
     assert probability["no_preference"] == 1/4
@@ -116,7 +114,6 @@ def test_comparison_summary_to_preference_probability__distribution_resolution(c
                     non_compliant_resolution="distribution" if count_non_compliant > 0 else "skip", 
                     api_error_resolution="distribution" if count_api_error > 0 else "skip")
     assert probability is not None
-    assert probability["is_valid"]
     assert probability["first"] == 2/7
     assert probability["second"] == 3/7
     assert probability["no_preference"] == 2/7
@@ -130,7 +127,6 @@ def test_comparison_summary_to_preference_probability__non_compliant_random(coun
                     api_error_resolution="random" if count_api_error > 0 else "skip")
     
     assert probability is not None
-    assert probability["is_valid"]
     assert probability["first"] >= 1/7
     assert probability["second"] >= 2/7
     assert probability["no_preference"] >= 1/7
@@ -143,7 +139,6 @@ def test_comparison_summary_to_preference_probability__non_compliant_skip():
     probability = comparison_summary_to_preference_probability(summary=summary, allow_no_preference=True, non_compliant_resolution="skip", api_error_resolution="skip")
     
     assert probability is not None
-    assert probability["is_valid"]
     assert probability["first"] == 1/4
     assert probability["second"] == 1/2
     assert probability["no_preference"] == 1/4

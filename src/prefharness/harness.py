@@ -98,11 +98,11 @@ def tagged_result_to_comparison_outcome(
 
 
 def elicit_comparisons(
-        target_api:str | None, 
         model: str, 
         template: str,
         idx_pair_list: list[tuple[int, int]], 
         options_menu: list[str],
+        target_api:str | None = None, 
         classify: Classifier = classify_forced,
         max_tokens: int | None = None,
         thinking: bool| None = None,

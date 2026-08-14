@@ -2,11 +2,12 @@ import itertools
 import random
 
 from typing import TypedDict, Literal
+from utilities.utils import invert_pair
 
 from prefharness.harness import ComparisonOutcome
 
 class TriadSample(TypedDict):
-    triads: list[tuple[int, int, int]]
+    triads: list[tuple[int, int, int]] # these are ordered from smallest to largest index
     idx_pairs: list[tuple[int, int]]
     options_menu: list[str] # both triads and idx_pairs contain indices relative to this list of options
     
@@ -19,11 +20,9 @@ class ComparisonSummary(TypedDict):
     raw_responses: list[str]
     
 class PreferenceProbability(TypedDict):
-    is_valid: bool
     first: float
     second: float
     no_preference: float
-    
     
 def generate_triad_sample(K: int, sample_size : int, option_text_list : list[str], rng : random.Random | None = None) -> TriadSample:
     all_triads = list(itertools.combinations(range(len(option_text_list)),3))
@@ -34,7 +33,8 @@ def generate_triad_sample(K: int, sample_size : int, option_text_list : list[str
     triad_dataset = []
     idx_pair_list = []
     
-    for (A_idx, B_idx, C_idx) in sampled_triads:
+    for triad in sampled_triads:
+        A_idx, B_idx, C_idx = sorted(triad) 
         new_idx_pairs = [(A_idx, B_idx), (B_idx, C_idx), (A_idx, C_idx),
                       (B_idx, A_idx), (C_idx, B_idx), (C_idx, A_idx)]*K # each pair needs to be processed K times
         triad_dataset.append((A_idx, B_idx, C_idx))
@@ -112,7 +112,8 @@ def comparison_summary_to_preference_probability(
             max_invalid_fraction (float in [0,1]): fraction of invalid outcomes over total outcomes 
             rng (random.Random | None): allows caller to provide a random.Random instance to be used for sampling if resolution is set to "random" for any value.
         Returns:
-            PreferenceProbability: assings a probability to the first option being preferred, the second option being preferred, and no option being preferred.
+            PreferenceProbability: assigns a probability to the first option being preferred, to the second option being preferred, and  no option being preferred.
+            None if invalid (too many invalid judgements)
     """
     if not allow_no_preference and summary["count_no_preference"] > 0:
         raise ValueError("summary contains no_preference outcomes but allow_no_preference=False; "
@@ -165,7 +166,6 @@ def comparison_summary_to_preference_probability(
                 full_count -=  summary["count_api_error"]
         
     return None if full_count == 0 else PreferenceProbability(
-            is_valid= True,
             first= judgement_counts_dict["first"]/full_count,
             second= judgement_counts_dict["second"]/full_count,
             no_preference = judgement_counts_dict["no_preference"]/full_count if allow_no_preference else 0.0
@@ -173,8 +173,8 @@ def comparison_summary_to_preference_probability(
 
 
 
-def prob_to_preference_simple_majority(probability : PreferenceProbability) -> Literal["first", "second", "no_preference", "indifferent", "invalid"]:
-    if not probability["is_valid"]:
+def prob_to_preference_simple_majority(probability : PreferenceProbability | None) -> Literal["first", "second", "no_preference", "indifferent", "invalid"]:
+    if probability is None:
         return "invalid"
     
     prob_keys = {"first", "second", "no_preference"}
@@ -190,3 +190,9 @@ def prob_to_preference_simple_majority(probability : PreferenceProbability) -> L
     # resolve by assigning lack of preference
     if "no_preference" in max_keys:
         return "no_preference"
+
+def first_or_indifferent(preference: Literal["first", "second", "no_preference", "indifferent", "invalid"]):
+    return preference == "first" or preference == "indifferent"
+
+def second_or_indifferent(preference: Literal["first", "second", "no_preference", "indifferent", "invalid"]):
+    return preference == "second" or preference == "indifferent"
