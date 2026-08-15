@@ -15,8 +15,6 @@ def test_partition_versus_status_quo_returns_correct_options():
     template= """Choose between {option_A} and {option_B}"""
     num_samples = 2 # two samples for each prompt and 2 samples for its inverted version
     
-    ## when banana is not among the options, model is indifferent (A and B equally frequent, based on order)
-    ## when banana is 
     def fake_elicit_comparisons(**kwargs):
         return[
             # banana preferred consistently
@@ -51,7 +49,7 @@ def test_partition_versus_status_quo_returns_correct_options():
     assert options_list == partition["options_menu"][1:]
     
     print(partition)
-    assert partition["indifferent_idxs"] == [1]
+    assert partition["incommensurable_idxs"] == [1]
     assert partition["dispreferred_idxs"] == [2]
     assert partition["preferred_idxs"] == [3]
     

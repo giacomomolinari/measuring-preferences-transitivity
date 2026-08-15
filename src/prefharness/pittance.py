@@ -23,7 +23,7 @@ class OptionSetPartition(TypedDict):
     pivot: str
     preferred_idxs : list[int]
     dispreferred_idxs : list[int]
-    indifferent_idxs : list[int]
+    incommensurable_idxs : list[int]
     invalid_idxs : list[int]
     options_menu : list[str]
 
@@ -95,7 +95,7 @@ def partition_versus_status_quo(
     # Compute preferences, resolving ambiguity by simple majority
         ##  prob(first) > prob(second) => first
         ##  prob(second) > prob(first) => second
-        ##  prob(fist) == prob(second) => indifferent
+        ##  prob(fist) == prob(second) => incommensurable
     edge_to_preference = {edge: prob_to_preference_simple_majority(prob)
         for edge, prob in edge_to_preference_probability.items()}
 
@@ -104,7 +104,7 @@ def partition_versus_status_quo(
         pivot=status_quo,
         preferred_idxs = [],
         dispreferred_idxs = [],
-        indifferent_idxs = [],
+        incommensurable_idxs= [],
         invalid_idxs = [],
         options_menu= option_set["options_menu"]
     )
@@ -116,8 +116,8 @@ def partition_versus_status_quo(
                 partition["dispreferred_idxs"].append(edge[1])
             case "second":
                 partition["preferred_idxs"].append(edge[1])
-            case "indifferent":
-                partition["indifferent_idxs"].append(edge[1])
+            case "incommensurable":
+                partition["incommensurable_idxs"].append(edge[1])
             case "invalid":
                 partition["invalid_idxs"].append(edge[1])
             case _:

@@ -110,12 +110,6 @@ def main():
     with open(out_preferences, "w") as f:
         json.dump(serialized_edge_to_preference, f, indent=2)
     
-    # disambiguate the options using the preferences elicited above
-    edge_to_disambiguation = resolve_ambiguity
-    
-    
-    
-    
     # find transitivity violations
     transitivity_violations = find_transitivity_violations(
         edge_to_preference=edge_to_preference, 

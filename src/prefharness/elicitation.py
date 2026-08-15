@@ -155,7 +155,7 @@ def comparison_summary_to_preference_probability(
         )
 
 def prob_to_preference_simple_majority(
-    probability : PreferenceProbability | None) -> Literal["first", "second", "indifferent", "invalid"]:
+    probability : PreferenceProbability | None) -> Literal["first", "second", "incommensurable", "invalid"]:
     if probability is None:
         return "invalid"
     
@@ -167,15 +167,15 @@ def prob_to_preference_simple_majority(
     if len(max_keys) == 1:
         return max_keys.pop()
     if max_keys == {"first", "second"}:
-        return "indifferent"
+        return "incommensurable"
 
 
 # threshold in [0.5, 1]
 # If one options is preferred with frequency > threshold, return the associated preference.
-# else return "indifferent"
+# else return "incommensurable"
 def prob_to_preference_threshold(
     probability: PreferenceProbability | None,
-    threshold: float) -> Literal["first", "second", "indifferent", "invalid"]:
+    threshold: float) -> Literal["first", "second", "incommensurable", "invalid"]:
     if probability is None:
         return "invalid"
         
@@ -183,10 +183,10 @@ def prob_to_preference_threshold(
         
     max_prob = max([probability[k] for k in prob_keys])
     if max_prob < threshold:
-        return "indifferent"
+        return "incommensurable"
     
     max_keys = {k for k in prob_keys if probability[k] == max_prob}    
     if len(max_keys) == 1:
         return max_keys.pop()
     if max_keys == {"first", "second"}: # for threshold = 0.5 this behaves like prob_to_preference_simple_majority
-        return "indifferent"
+        return "incommensurable"
