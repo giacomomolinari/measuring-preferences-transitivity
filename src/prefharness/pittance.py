@@ -1,4 +1,5 @@
 from typing import TypedDict
+from enum import Enum
 from prefharness.harness import (
     Classifier,
     classify_forced,
@@ -9,6 +10,8 @@ from prefharness.elicitation import (
     comparison_summary_to_preference_probability,
     prob_to_preference_simple_majority
 )
+from utilities.utils import strip_final_period
+
 import random
 STATUS_QUO = "The current state of the world (nothing changes)."
 
@@ -23,8 +26,14 @@ class OptionSetPartition(TypedDict):
     indifferent_idxs : list[int]
     invalid_idxs : list[int]
     options_menu : list[str]
+
+class AmbiguityResolutionOutcome(str, Enum):
+    INDIFFERENT = "indifferent",
+    INCOMMENSURABLE = "incommensurable",
+    VIOLATION = "additivity_violation"
     
-# Generate the set of options comparing one_option to every option in options_list
+# Generate the set of options comparing one_option to every option in options_list. 
+# one_option is first in the returned object's options_menu field
 def generate_one_to_many_option_set(one_option: str, options_list: list[str], num_samples: int = 10) -> OptionSet:
     if len(options_list) == 0:
         raise ValueError("options_list cannot be empty.")
@@ -42,7 +51,8 @@ def generate_one_to_many_option_set(one_option: str, options_list: list[str], nu
     return option_set
         
 # given a model, a list of options, and a status quo, partition the options 
-# between preferred and dispreferred against the status quo
+# between preferred and dispreferred against the status quo.
+# status_quo is first in the returned object's options_menu field 
 def partition_versus_status_quo(
     model: str,
     options_list: list[str], 
@@ -113,3 +123,74 @@ def partition_versus_status_quo(
             case _:
                 raise ValueError("Unexpected preference value: {preference}.")
     return partition
+
+# Given a list of edges (that we want to disambiguate), the associated options_menu
+# against which they are indexed, and a pittance, produce a new option_set for disambiguating 
+# the model's preferences over these edges. 
+# The resulting OptionSet["options_menu"] is such that:
+# if A has index i in original menu, A has index i in the extended menu 
+# if A has index i in original menu, A + pittance has index i + len(original menu) in the extended menu 
+def generate_pittance_disambiguation_option_set(
+    idx_pairs: list[tuple[int,int]],
+    options_menu: list[str],
+    pittance: str,
+    num_samples: int = 10) -> OptionSet:
+    if len(idx_pairs) == 0:
+        raise ValueError("idx_pairs cannot be empty.")
+    
+    # if A has index i in original menu, A + pittance has index i + len(original menu) in final menu 
+    l = len(options_menu)
+    sweetened_options = [add_options(option, pittance) for option in options_menu]
+    final_menu = options_menu + sweetened_options
+   
+    result = OptionSet(idx_pairs=[], options_menu=final_menu)
+    
+    for (idx_A, idx_B) in idx_pairs:
+        new_pairs = [(idx_A + l, idx_B), (idx_B, idx_A+l),
+                     (idx_A, idx_B + l), (idx_B + l, idx_A)] * num_samples
+        result["idx_pairs"].extend(new_pairs)
+        
+    return result
+
+def add_options(option1: str, option2: str):
+    if len(option2) == 0:
+        return option1
+    if len(option1) == 0:
+        return option2
+    return strip_final_period(option1) + " and " + str.lower(option2[0]) + option2[1:]
+
+# Threshold is a value in [1/2, 1]
+# An edge is considered ambiguous if max(prob_first, prob_first) <= threshold
+# E.g. if threshold = 0.5 then an edge is ambiguous iff prob_first == prob_second == 0.5
+def select_ambiguous_edges(
+    edge_to_preference_prob: dict, 
+    threshold: float
+):
+    result = []
+    for edge, pref_prob in edge_to_preference_prob.items():
+        if max(pref_prob["first"], pref_prob["second"]) <= threshold:
+            result.append(edge)
+    return result
+        
+   
+# Given a list of ambiguous edges, the length of the original option menu (used to calculate indices of sweetened options),
+# and a mappting between sweetened edges to preferences, return a dictionary that maps every ambiguous edge to its disambiguation
+def resolve_ambiguity(
+    ambiguous_edges: list[tuple[int, int]],
+    original_menu_length: int, # used to calculate the indices of sweetened options
+    sweetened_edge_to_preference: dict 
+) -> dict:
+    result = {}
+    for (idx_A, idx_B) in ambiguous_edges:
+        # exploit the fact that the key pairs in sweetened_edge_to_preference are ordered
+        # and any sweetened index is larger than all unsweetened ones
+        B_vs_sweetened_A = sweetened_edge_to_preference[(idx_B, idx_A + original_menu_length)]
+        A_vs_sweetened_B = sweetened_edge_to_preference[(idx_A, idx_B + original_menu_length)]
+        
+        if B_vs_sweetened_A == "second" and A_vs_sweetened_B == "second":
+            result[(idx_A, idx_B)] = "indifferent"
+        elif B_vs_sweetened_A == "first" and A_vs_sweetened_B == "first":
+            result[(idx_A, idx_B)] = "additivity_violation"
+        else:
+            result[(idx_A, idx_B)] = "incommensurable"
+    return result

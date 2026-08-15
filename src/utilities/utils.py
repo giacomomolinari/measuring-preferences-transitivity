@@ -23,3 +23,10 @@ def get_options_menu(options_path: str) -> list[str]:
 
 def invert_pair(pair: tuple[Any, Any]) -> tuple[Any, Any]:
     return (pair[1], pair[0])
+
+
+def strip_final_period(string: str) -> str:
+    if string[-1] == ".":
+        return string[:-1]
+    else:
+        return string

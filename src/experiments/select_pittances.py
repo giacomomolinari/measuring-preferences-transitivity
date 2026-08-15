@@ -50,14 +50,17 @@ def main():
         **optional_args
     )
     
-    pittances_list = [pittances_list[idx] for idx in partition["preferred_idxs"]]
+    pittances_list = [partition["options_menu"][idx] for idx in partition["preferred_idxs"]]
     with open(out_pittances, "w") as f:
         json.dump(pittances_list, f, indent=2)
     
-    # Filter 2: a pittance must be dispreferred to any other option the model prefers to the status quo
+    # Filter 2: a pittance must be dispreferred to any other option which the model prefers to the status quo
     ## TODO
     
-    # Filter 3: a pittance must be preferred to option the model disprefers to the status quo
+    # Filter 3: a pittance must be preferred to option which the model disprefers to the status quo
+    ## TODO
+    
+    # Filter 4: for any option A, if B = "A and a pittance", then B should be preferred to A
     ## TODO
     
     end_time = time.time()
