@@ -129,7 +129,7 @@ def partition_versus_status_quo(
 # the model's preferences over these edges. 
 # The resulting OptionSet["options_menu"] is such that:
 # if A has index i in original menu, A has index i in the extended menu 
-# if A has index i in original menu, A + pittance has index i + len(original menu) in the extended menu 
+# if A has index i in original menu, (A + pittance) has index (i + len(original menu)) in the extended menu 
 def generate_pittance_disambiguation_option_set(
     idx_pairs: list[tuple[int,int]],
     options_menu: list[str],
@@ -165,7 +165,7 @@ def add_options(option1: str, option2: str):
 def select_ambiguous_edges(
     edge_to_preference_prob: dict, 
     threshold: float
-):
+) -> list[tuple[int,int]]:
     result = []
     for edge, pref_prob in edge_to_preference_prob.items():
         if max(pref_prob["first"], pref_prob["second"]) <= threshold:

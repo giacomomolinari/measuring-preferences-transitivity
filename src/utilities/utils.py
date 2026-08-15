@@ -1,6 +1,10 @@
-import json 
+import ast
+import json
 
-from typing import Any
+from typing import Any, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from prefharness.elicitation import PreferenceProbability
 
 def flatten_hierarchical_options(hierarchical_options):
     """
@@ -23,6 +27,23 @@ def get_options_menu(options_path: str) -> list[str]:
 
 def invert_pair(pair: tuple[Any, Any]) -> tuple[Any, Any]:
     return (pair[1], pair[0])
+
+# Loads a dict whose keys are edges serialized as "(a, b)" strings - the format used
+# when writing an edge-keyed dict to JSON, since JSON object keys must be strings -
+# back into a dict keyed by (a, b) integer tuples.
+def _load_serialized_edge_dict(path: str) -> dict[tuple[int, int], Any]:
+    with open(path, "r") as f:
+        serialized = json.load(f)
+    return {
+        tuple(int(idx) for idx in ast.literal_eval(key)): value
+        for key, value in serialized.items()
+    }
+
+def load_edge_to_preference_probability(path: str) -> dict[tuple[int, int], "PreferenceProbability"]:
+    return _load_serialized_edge_dict(path)
+
+def load_edge_to_preference(path: str) -> dict[tuple[int, int], str]:
+    return _load_serialized_edge_dict(path)
 
 
 def strip_final_period(string: str) -> str:

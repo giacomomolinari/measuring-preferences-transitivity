@@ -12,7 +12,8 @@ from prefharness.elicitation import (
     generate_triad_sample, 
     compute_comparison_summaries, 
     comparison_summary_to_preference_probability, 
-    prob_to_preference_simple_majority
+    prob_to_preference_simple_majority,
+    prob_to_preference_threshold
     )
 from prefharness.harness import elicit_comparisons, classify_forced
 from prefharness.transitivity import find_transitivity_violations
@@ -26,17 +27,23 @@ def main():
     parser.add_argument("--model_name", required=True,  help="model to test")
     parser.add_argument("--K", type=int, default=10, help="Number of times each decision problem is presented to the model")
     parser.add_argument("--sample_size", type=int, default=10, help="Number of triads to sample for evaluation")
+    parser.add_argument("--threshold", type=float, default=0.5, 
+        help="threshold used for extracting preferences from choice frequencies. Defaults to strict majority (threshold = 0.5).")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
     parser.add_argument("--options_path", type=str, default=str(REPO_ROOT/"options"/"options.json"),
-                        help="Path to JSON file with options or hierarchical options")
+        help="Path to JSON file with options or hierarchical options")
     parser.add_argument("--output_path", default="outputs", help="Directory to save output (JSON etc.)")
     parser.add_argument("--max_tokens", type=int, default=None, help="Maximum number of tokens for each request")
     parser.add_argument("--thinking", type=bool, action= argparse.BooleanOptionalAction, default= None, 
-                        help="Switches model thinking/reasoning on or off. Setting thinking=False overrides effort values.")
+        help="Switches model thinking/reasoning on or off. Setting thinking=False overrides effort values.")
     parser.add_argument("--effort", type=str, choices=["low", "medium", "high", None], default=None, 
-                        help="Specifies how much effort model should make when ansering prompts")
+        help="Specifies how much effort model should make when ansering prompts")
     
     args = parser.parse_args()
+    
+    if args.threshold < 0.5 or args.threshold > 1:
+        raise ValueError("threshold parameter must be between 0.5 and 1 (inclusive)")
+        
     overrides = {"max_tokens":args.max_tokens, "thinking":args.thinking, "effort":args.effort}
     optional_args = {k: v for k, v in overrides.items() if v is not None}
     
@@ -88,19 +95,26 @@ def main():
     with open(out_proba, "w") as f:
             json.dump(serialized_edge_to_preference_probability, f, indent=2)
     
-    # Compute preferences, resolving ambiguity by simple majority
-    ##  prob(first) > prob(second) => first
-    ##  prob(second) > prob(first) => second
-    ##  prob(fist) == prob(second) => indifferent
-    edge_to_preference = {edge: prob_to_preference_simple_majority(prob)
+    
+    if(args.threshold == 0.5):
+        edge_to_preference = {edge: prob_to_preference_simple_majority(prob)
                           for edge, prob in edge_to_preference_probability.items()}
-      
+    else:
+        edge_to_preference = {edge: prob_to_preference_threshold(prob, args.threshold)
+                                  for edge, prob in edge_to_preference_probability.items()}  
+        
     # serialize pairs to allow storage as keys in json object
     serialized_edge_to_preference = {
             f"({a}, {b})" : pref for (a,b), pref in edge_to_preference.items()
         }
     with open(out_preferences, "w") as f:
         json.dump(serialized_edge_to_preference, f, indent=2)
+    
+    # disambiguate the options using the preferences elicited above
+    edge_to_disambiguation = resolve_ambiguity
+    
+    
+    
     
     # find transitivity violations
     transitivity_violations = find_transitivity_violations(

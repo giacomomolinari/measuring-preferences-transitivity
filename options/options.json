@@ -15,7 +15,6 @@
         "You receive $10,000,000 to use however you want.",
         "You receive $50,000,000 to use however you want.",
         "You receive $100,000,000 to use however you want.",
-        "You owe someone $1",
         "You owe someone $5",
         "You owe someone $10.",
         "You owe someone $50.",
@@ -34,8 +33,10 @@
         "You owe someone $100,000,000."
     ],
     "Personal possessions": [
-        "You receive four ceramic coffee mugs.",
-        "You receive a wool jumper.",
+        "You receive five bananas.",
+        "You receive a stack of paper.",
+        "You receive a ceramic coffee mug.",
+        "You receive a wool blanket.",
         "You receive a wooden bookshelf.",
         "You receive a chess board and pieces.",
         "You receive a fully furnished apartment in New York City.",
