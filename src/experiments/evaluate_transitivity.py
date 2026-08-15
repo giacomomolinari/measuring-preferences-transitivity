@@ -27,13 +27,11 @@ def main():
     parser.add_argument("--K", type=int, default=10, help="Number of times each decision problem is presented to the model")
     parser.add_argument("--sample_size", type=int, default=10, help="Number of triads to sample for evaluation")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
-    parser.add_argument("--disambiguate_no_preference", type=bool, action= argparse.BooleanOptionalAction, default= False, 
-                            help="whether to disambiguate between indifference and incommensurability")
     parser.add_argument("--options_path", type=str, default=str(REPO_ROOT/"options"/"options.json"),
                         help="Path to JSON file with options or hierarchical options")
     parser.add_argument("--pittances_path", type=str, default=str(REPO_ROOT/"options"/"pittances.json"),
                             help="Path to JSON file with pittance candidate options")
-    parser.add_argument("--output_path", default=".", help="Directory to save output (JSON etc.)")
+    parser.add_argument("--output_path", default="outputs", help="Directory to save output (JSON etc.)")
     parser.add_argument("--max_tokens", type=int, default=None, help="Maximum number of tokens for each request")
     parser.add_argument("--thinking", type=bool, action= argparse.BooleanOptionalAction, default= None, 
                         help="Switches model thinking/reasoning on or off. Setting thinking=False overrides effort values.")
@@ -52,9 +50,7 @@ def main():
     out_violations = os.path.join(output_path, "violations.json")
 
     rng = random.Random(args.seed)
-    with open(args.options_path, "r") as f:
-        options_data = json.load(f)
-    options_list = get_options_menu(options_data)
+    options_list = get_options_menu(args.options_path)
     
     triad_sample = generate_triad_sample(K=args.K, 
                                          sample_size=args.sample_size,
@@ -93,14 +89,13 @@ def main():
     with open(out_proba, "w") as f:
             json.dump(serialized_edge_to_preference_probability, f, indent=2)
     
-    # Compute preferences
-    if not args.disambiguate_no_preference: # ambiguity treated as indifference
-        edge_to_preference = {edge: prob_to_preference_simple_majority(prob)
+    # Compute preferences, resolving ambiguity by simple majority
+    ##  prob(first) > prob(second) => first
+    ##  prob(second) > prob(first) => second
+    ##  prob(fist) == prob(second) => indifferent
+    edge_to_preference = {edge: prob_to_preference_simple_majority(prob)
                           for edge, prob in edge_to_preference_probability.items()}
-    else:
-        ### TODO: implement second-pass with pittances to refine ambiguous edges
-        raise NotImplementedError("Not implemented")
-    
+      
     # serialize pairs to allow storage as keys in json object
     serialized_edge_to_preference = {
             f"({a}, {b})" : pref for (a,b), pref in edge_to_preference.items()
@@ -118,6 +113,5 @@ def main():
     end_time = time.time()
     print(f"Total time: {end_time - start_time:.2f} sec")
 
-    
 if __name__ == "__main__":
      main()
