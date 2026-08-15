@@ -110,7 +110,6 @@ def partition_versus_status_quo(
                 partition["indifferent_idxs"].append(edge[1])
             case "invalid":
                 partition["invalid_idxs"].append(edge[1])
-
+            case _:
+                raise ValueError("Unexpected preference value: {preference}.")
     return partition
-
-    

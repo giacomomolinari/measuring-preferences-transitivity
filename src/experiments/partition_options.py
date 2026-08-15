@@ -44,7 +44,7 @@ def main():
     options_sample =  rng.sample(options_list, args.options_sample_size)
     
     partition = partition_versus_status_quo(
-        model= args.model,
+        model= args.model_name,
         options_list= options_sample,
         template= comparison_prompt_binary_forced,
         num_samples=args.K,
