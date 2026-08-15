@@ -16,7 +16,7 @@ from prefharness.elicitation import (
     prob_to_preference_threshold
     )
 from prefharness.harness import elicit_comparisons, classify_forced
-from prefharness.transitivity import find_transitivity_violations
+from prefharness.transitivity import find_transitivity_violations, is_invalid
 from prefharness.templates import comparison_prompt_binary_forced
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -56,7 +56,8 @@ def main():
     out_proba = os.path.join(output_path, "proba.json")
     out_preferences = os.path.join(output_path, "preferences.json")
     out_violations = os.path.join(output_path, "violations.json")
-
+    out_invalid = os.path.join(output_path, "invalid.json")
+    
     rng = random.Random(args.seed)
     options_list = get_options_menu(args.options_path)
     
@@ -110,6 +111,13 @@ def main():
     with open(out_preferences, "w") as f:
         json.dump(serialized_edge_to_preference, f, indent=2)
     
+    # remove and store invalid edges
+    invalid_edges = [edge for edge, preference in edge_to_preference.items() if preference == "invalid"]
+    for edge in invalid_edges:
+        del edge_to_preference[edge]
+    with open(out_invalid, "w") as f:
+        json.dump(invalid_edges, f, indent=2)
+        
     # find transitivity violations
     transitivity_violations = find_transitivity_violations(
         edge_to_preference=edge_to_preference, 

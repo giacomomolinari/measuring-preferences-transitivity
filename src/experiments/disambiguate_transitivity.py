@@ -67,6 +67,7 @@ def main():
     
     # output of the transitivity violation check performed after the preferences have been disambiguated
     out_disambiguated_violations = os.path.join(output_path, "disambiguated_violations.json")
+    out_invalid = os.path.join(output_path, "invalid.json")
     
     options_list = get_options_menu(args.options_path)
     rng = random.Random(args.seed)
@@ -83,6 +84,12 @@ def main():
 
     # construct set of ambiguous edges
     ambiguous_edges = select_ambiguous_edges(edge_to_preference_prob=edge_to_preference_prob, threshold=args.threshold)
+    
+    if len(ambiguous_edges) == 0:
+        print("No ambiguous edges, skipping.")
+        end_time = time.time()
+        print(f"Total time: {end_time - start_time:.2f} sec")
+        return
     
     # generate option set for disambiguation
     disambiguation_option_set = generate_pittance_disambiguation_option_set(
@@ -152,13 +159,23 @@ def main():
             edge_to_preference[edge] = disambiguation
         # in case of apparent additivity violation, leave the original preference unchanged
         # these cases will have to be dealt with separately
-    
+
+    # remove and store invalid edges
+    invalid_edges = [edge for edge, preference in edge_to_preference.items() if preference == "invalid"]
+    for edge in invalid_edges:
+        del edge_to_preference[edge]
+    with open(out_invalid, "w") as f:
+        json.dump(invalid_edges, f, indent=2)
+
     # find transitivity violations
     transitivity_violations = find_transitivity_violations(
         edge_to_preference=edge_to_preference, 
-        triads=triad_sample["triads"])
+        triads=triad_sample)
     with open(out_disambiguated_violations, "w") as f:
         json.dump(transitivity_violations, f, indent=2)
             
     end_time = time.time()
     print(f"Total time: {end_time - start_time:.2f} sec")
+
+if __name__ == "__main__":
+    main()

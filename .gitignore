@@ -1,7 +1,8 @@
 .env
+.tmp
 data/raw/*
 !data/raw/.gitkeep
 __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
-src/experiments/outputs
+src/experiments/outputs*
