@@ -29,8 +29,6 @@ def main():
     parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
     parser.add_argument("--options_path", type=str, default=str(REPO_ROOT/"options"/"options.json"),
                         help="Path to JSON file with options or hierarchical options")
-    parser.add_argument("--pittances_path", type=str, default=str(REPO_ROOT/"options"/"pittances.json"),
-                            help="Path to JSON file with pittance candidate options")
     parser.add_argument("--output_path", default="outputs", help="Directory to save output (JSON etc.)")
     parser.add_argument("--max_tokens", type=int, default=None, help="Maximum number of tokens for each request")
     parser.add_argument("--thinking", type=bool, action= argparse.BooleanOptionalAction, default= None, 
@@ -39,6 +37,9 @@ def main():
                         help="Specifies how much effort model should make when ansering prompts")
     
     args = parser.parse_args()
+    overrides = {"max_tokens":args.max_tokens, "thinking":args.thinking, "effort":args.effort}
+    optional_args = {k: v for k, v in overrides.items() if v is not None}
+    
     output_path = os.path.join(args.output_path, Path(args.model_name))
     os.makedirs(output_path, exist_ok=True)
     start_time = time.time()
@@ -59,10 +60,8 @@ def main():
     with open(out_sample, "w") as f:
         json.dump(triad_sample["triads"], f, indent=2)
         
-    overrides = {"max_tokens":args.max_tokens, "thinking":args.thinking, "effort":args.effort}
-    optional_args = {k: v for k, v in overrides.items() if v is not None}
     
-    # pompt model
+    # prompt model
     comparison_outcomes = elicit_comparisons(
         model= args.model_name,
         template=comparison_prompt_binary_forced,
