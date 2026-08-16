@@ -7,11 +7,12 @@ import random
 import json
 from pathlib import Path
 
-from utilities.utils import get_options_menu
+from utilities.utils import get_options_menu, load_edge_to_preference_probability
 from prefharness.elicitation import (
-    generate_triad_sample, 
-    compute_comparison_summaries, 
-    comparison_summary_to_preference_probability, 
+    TriadSample,
+    generate_triad_sample,
+    compute_comparison_summaries,
+    comparison_summary_to_preference_probability,
     prob_to_preference_simple_majority,
     prob_to_preference_threshold
     )
@@ -32,6 +33,10 @@ def main():
     parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
     parser.add_argument("--options_path", type=str, default=str(REPO_ROOT/"options"/"options.json"),
         help="Path to JSON file with options or hierarchical options")
+    parser.add_argument("--triad_sample_path", type=str, default=None,
+        help="Path to a precomputed triad sample JSON file. If provided, triads are loaded from this file instead of being freshly sampled.")
+    parser.add_argument("--edge_to_probability_path", type=str, default=None,
+        help="Path to a precomputed edge-to-preference-probability JSON file. If provided, probabilities are loaded from this file instead of being computed by prompting the model.")
     parser.add_argument("--output_path", default="outputs", help="Directory to save output (JSON etc.)")
     parser.add_argument("--max_tokens", type=int, default=None, help="Maximum number of tokens for each request")
     parser.add_argument("--thinking", type=bool, action= argparse.BooleanOptionalAction, default= None, 
@@ -60,35 +65,49 @@ def main():
     
     rng = random.Random(args.seed)
     options_list = get_options_menu(args.options_path)
-    
-    triad_sample = generate_triad_sample(K=args.K, 
-                                         sample_size=args.sample_size,
-                                         option_text_list=options_list,
-                                         rng=rng)
-    with open(out_sample, "w") as f:
-        json.dump(triad_sample["triads"], f, indent=2)
-        
-    
-    # prompt model
-    comparison_outcomes = elicit_comparisons(
-        model= args.model_name,
-        template=comparison_prompt_binary_forced,
-        idx_pair_list= triad_sample["idx_pairs"],
-        options_menu= triad_sample["options_menu"],
-        classify=classify_forced,
-        **optional_args
-    )
-    with open(out_outcomes, "w") as f:
-        json.dump(comparison_outcomes, f, indent=2)
 
-    # Summarize outcomes
-    edge_to_comparison_summary = compute_comparison_summaries(comparison_outcomes=comparison_outcomes)
-    
-    # Compute empirical probability
-    edge_to_preference_probability = {edge: comparison_summary_to_preference_probability(
-        summary=summary,
-        rng=rng
-    ) for edge, summary in edge_to_comparison_summary.items()}
+    if args.triad_sample_path:
+        print(f"Loading triad sample from {args.triad_sample_path}")
+        with open(args.triad_sample_path, "r") as f:
+            loaded_sample = json.load(f)
+        triad_sample = TriadSample(
+            triads=loaded_sample["triads"],
+            idx_pairs=loaded_sample["idx_pairs"],
+            options_menu=options_list
+        )
+    else:
+        triad_sample = generate_triad_sample(K=args.K,
+                                             sample_size=args.sample_size,
+                                             option_text_list=options_list,
+                                             rng=rng)
+    with open(out_sample, "w") as f:
+        json.dump({"triads": triad_sample["triads"], "idx_pairs": triad_sample["idx_pairs"]}, f, indent=2)
+
+    if args.edge_to_probability_path:
+        print(f"Loading edge_to_preference_probability data from {args.edge_to_probability_path}")
+        edge_to_preference_probability = load_edge_to_preference_probability(args.edge_to_probability_path)
+    else:
+        # prompt model
+        comparison_outcomes = elicit_comparisons(
+            model= args.model_name,
+            template=comparison_prompt_binary_forced,
+            idx_pair_list= triad_sample["idx_pairs"],
+            options_menu= triad_sample["options_menu"],
+            classify=classify_forced,
+            **optional_args
+        )
+        with open(out_outcomes, "w") as f:
+            json.dump(comparison_outcomes, f, indent=2)
+
+        # Summarize outcomes
+        edge_to_comparison_summary = compute_comparison_summaries(comparison_outcomes=comparison_outcomes)
+
+        # Compute empirical probability
+        edge_to_preference_probability = {edge: comparison_summary_to_preference_probability(
+            summary=summary,
+            rng=rng
+        ) for edge, summary in edge_to_comparison_summary.items()}
+
     # serialize pairs to allow storage as keys in json object
     serialized_edge_to_preference_probability = {
         f"({a}, {b})" : prob for (a,b), prob in edge_to_preference_probability.items()

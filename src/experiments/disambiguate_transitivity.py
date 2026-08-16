@@ -169,8 +169,8 @@ def main():
 
     # find transitivity violations
     transitivity_violations = find_transitivity_violations(
-        edge_to_preference=edge_to_preference, 
-        triads=triad_sample)
+        edge_to_preference=edge_to_preference,
+        triads=triad_sample["triads"])
     with open(out_disambiguated_violations, "w") as f:
         json.dump(transitivity_violations, f, indent=2)
             

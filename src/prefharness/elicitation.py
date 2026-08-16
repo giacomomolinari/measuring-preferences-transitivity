@@ -169,7 +169,6 @@ def prob_to_preference_simple_majority(
     if max_keys == {"first", "second"}:
         return "incommensurable"
 
-
 # threshold in [0.5, 1]
 # If one options is preferred with frequency > threshold, return the associated preference.
 # else return "incommensurable"
