@@ -11,7 +11,7 @@ VIOLATIONS_SET = {
     ("incommensurable","indifferent", "indifferent"),
 
     # --- T3 violations: exactly one indifference (18) ---
-    # A~B, so (B,C) and (A,C) must agree: str2 == str3
+    # A=B, so (B,C) and (A,C) must agree: str2 == str3
     ("indifferent", "first",           "second"),
     ("indifferent", "first",           "incommensurable"),
     ("indifferent", "second",          "first"),
@@ -19,7 +19,7 @@ VIOLATIONS_SET = {
     ("indifferent", "incommensurable", "first"),
     ("indifferent", "incommensurable", "second"),
 
-    # B~C, so (A,B) and (A,C) must agree: str1 == str3
+    # B=C, so (A,B) and (A,C) must agree: str1 == str3
     ("first",           "indifferent", "second"),
     ("first",           "indifferent", "incommensurable"),
     ("second",          "indifferent", "first"),
@@ -27,7 +27,7 @@ VIOLATIONS_SET = {
     ("incommensurable", "indifferent", "first"),
     ("incommensurable", "indifferent", "second"),
 
-    # A~C, so B relates identically to A and C: str1 and str2 must be *opposite*
+    # A=C, so B relates identically to A and C: str1 and str2 must be *opposite*
     # (consistent are (F,S,I), (S,F,I), (X,X,I))
     ("first",           "first",           "indifferent"),
     ("first",           "incommensurable", "indifferent"),
