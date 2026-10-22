@@ -28,8 +28,8 @@ class OptionSetPartition(TypedDict):
     options_menu : list[str]
 
 class AmbiguityResolutionOutcome(str, Enum):
-    INDIFFERENT = "indifferent",
-    INCOMMENSURABLE = "incommensurable",
+    INDIFFERENT = "indifferent"
+    INCOMMENSURABLE = "incommensurable"
     VIOLATION = "additivity_violation"
     
 # Generate the set of options comparing one_option to every option in options_list. 

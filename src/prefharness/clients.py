@@ -31,7 +31,6 @@ OPENROUTER_API_KEY = os.environ["OPENROUTER_API_KEY"]
 OPENROUTER_MODELS = [
     "anthropic/claude-sonnet-5",
     "anthropic/claude-haiku-4.5",
-    "anthropic/claude-3-haiku",
     "google/gemini-3.1-flash-lite",
     "openai/gpt-4.1",
     "openai/gpt-4.1-nano",
@@ -41,7 +40,6 @@ OPENROUTER_MODELS = [
 OPENROUTER_MODEL_TO_PROVIDER = {
     "anthropic/claude-sonnet-5" : "anthropic",
     "anthropic/claude-haiku-4.5" : "anthropic",
-    "anthropic/claude-3-haiku" : "anthropic",
     "google/gemini-3.1-flash-lite" : "google-vertex/global",
     "openai/gpt-4.1" : "openai",
     "openai/gpt-4.1-nano" : "openai",
@@ -53,7 +51,6 @@ OPENROUTER_MODEL_TO_PROVIDER = {
 MODEL_CAPABILITIES = {
     "anthropic/claude-sonnet-5" : {"min_effort": "none"},
     "anthropic/claude-haiku-4.5": {"min_effort": "none"},
-    "anthropic/claude-3-haiku" : {"min_effort": "none"},
     "google/gemini-3.1-flash-lite" : {"min_effort": "none"},
     "openai/gpt-4.1": {"min_effort": "none"},
     "openai/gpt-4.1-nano": {"min_effort": "none"},

@@ -11,7 +11,7 @@ def test_anthropic_basic_call():
         max_tokens=50,
         thinking=False,
     )
-    assert result["error"] is None
+    assert result["error"] is None, f"{result['error']}: {result['error_detail']}"
     assert isinstance(result["response"], str) and len(result["response"]) > 0
 
 @pytest.mark.skipif(not os.environ.get("OPENAI_API_KEY"), reason="requires OPENAI_API_KEY")
@@ -23,7 +23,7 @@ def test_openai_basic_call():
         max_tokens=50,
         thinking=False,
     )
-    assert result["error"] is None
+    assert result["error"] is None, f"{result['error']}: {result['error_detail']}"
     assert isinstance(result["response"], str) and len(result["response"]) > 0
 
 @pytest.mark.skipif(not os.environ.get("OPENROUTER_API_KEY"), reason="requires OPENROUTER_API_KEY")
@@ -36,7 +36,7 @@ def test_openrouter_basic_call(model):
             max_tokens=50,
             thinking=False,
         )
-        assert result["error"] is None
+        assert result["error"] is None, f"{result['error']}: {result['error_detail']}"
        
         if result["response"] is None:
             print(result["response_full"])
