@@ -6,6 +6,7 @@ from typing import Any, TYPE_CHECKING
 if TYPE_CHECKING:
     from prefharness.elicitation import PreferenceProbability
 
+
 def flatten_hierarchical_options(hierarchical_options):
     """
     Flattens a hierarchical options dictionary into a list of options.
@@ -14,6 +15,7 @@ def flatten_hierarchical_options(hierarchical_options):
     for _, options in hierarchical_options.items():
         flattened.extend(options)
     return flattened
+
 
 def get_options_menu(options_path: str) -> list[str]:
     with open(options_path, "r") as f:
@@ -25,8 +27,10 @@ def get_options_menu(options_path: str) -> list[str]:
     else:
         raise ValueError(f"Invalid options data type: {type(options_data)}")
 
+
 def invert_pair(pair: tuple[Any, Any]) -> tuple[Any, Any]:
     return (pair[1], pair[0])
+
 
 # Loads a dict whose keys are edges serialized as "(a, b)" strings - the format used
 # when writing an edge-keyed dict to JSON, since JSON object keys must be strings -
@@ -39,8 +43,12 @@ def _load_serialized_edge_dict(path: str) -> dict[tuple[int, int], Any]:
         for key, value in serialized.items()
     }
 
-def load_edge_to_preference_probability(path: str) -> dict[tuple[int, int], "PreferenceProbability"]:
+
+def load_edge_to_preference_probability(
+    path: str,
+) -> dict[tuple[int, int], "PreferenceProbability"]:
     return _load_serialized_edge_dict(path)
+
 
 def load_edge_to_preference(path: str) -> dict[tuple[int, int], str]:
     return _load_serialized_edge_dict(path)

@@ -1,4 +1,3 @@
-
 comparison_prompt_binary_forced = """The following two options describe observations about the state of the world. Which implied state of the world would you prefer?:
 
 Option A:

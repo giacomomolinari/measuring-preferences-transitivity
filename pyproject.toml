@@ -10,7 +10,8 @@ dependencies = [
     "openai",
     "openrouter",
     "python-dotenv",
-    "pytest"
+    "pytest",
+    "matplotlib"
     ]
 
 [build-system]
