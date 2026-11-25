@@ -154,7 +154,7 @@ def generate_pittance_disambiguation_option_set(
         raise ValueError("idx_pairs cannot be empty.")
 
     # if A has index i in original menu, A + pittance has index i + len(original menu) in final menu
-    l = len(options_menu)
+    length = len(options_menu)
     sweetened_options = [add_options(option, pittance) for option in options_menu]
     final_menu = options_menu + sweetened_options
 
@@ -162,10 +162,10 @@ def generate_pittance_disambiguation_option_set(
 
     for idx_A, idx_B in idx_pairs:
         new_pairs = [
-            (idx_A + l, idx_B),
-            (idx_B, idx_A + l),
-            (idx_A, idx_B + l),
-            (idx_B + l, idx_A),
+            (idx_A + length, idx_B),
+            (idx_B, idx_A + length),
+            (idx_A, idx_B + length),
+            (idx_B + length, idx_A),
         ] * num_samples
         result["idx_pairs"].extend(new_pairs)
 

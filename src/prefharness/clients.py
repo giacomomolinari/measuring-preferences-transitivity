@@ -11,7 +11,6 @@ from openrouter import OpenRouter, errors
 from typing import TypedDict, Any
 
 from anthropic.types import Message
-from openai.types.responses import Response
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(REPO_ROOT / ".env")

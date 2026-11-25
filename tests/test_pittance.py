@@ -101,7 +101,7 @@ def test_partition_versus_status_quo_returns_correct_options():
 
     with patch(
         "prefharness.pittance.elicit_comparisons", side_effect=fake_elicit_comparisons
-    ) as mock_elicit_comparison:
+    ) as _:
         partition = partition_versus_status_quo(
             model="claude-opus-5",
             options_list=options_list,
@@ -149,11 +149,11 @@ def test_generate_pittance_disambiguation_option_set():
     # then take the inverse (8 pairs), and sample 2 times (16 pairs)
     assert len(pairs) == len(idx_pairs) * 2 * 2 * num_samples
 
-    l = len(options_menu)
-    assert len(menu) == 2 * l
-    for i in range(0, l):
+    length = len(options_menu)
+    assert len(menu) == 2 * length
+    for i in range(0, length):
         assert menu[i] == options_menu[i]
-        assert menu[i + l] == add_options(menu[i], pittance)
+        assert menu[i + length] == add_options(menu[i], pittance)
 
 
 def test_resolve_ambiguity():
@@ -287,7 +287,7 @@ def test_dominance_check():
 
     with patch(
         "prefharness.pittance.elicit_comparisons", side_effect=fake_elicit_comparisons
-    ) as mock_elicit_comparisons:
+    ) as _:
         dominance_check_result = dominance_check_up_to_n(
             model="test-model",
             option=option,
