@@ -6,7 +6,7 @@ from prefharness.elicitation import (
     comparison_summary_to_preference_probability,
     prob_to_preference_simple_majority,
 )
-from utilities.utils import strip_final_period
+from utilities.utils import strip_final_period, join_options
 
 import random
 
@@ -27,6 +27,11 @@ class OptionSetPartition(TypedDict):
     options_menu: list[str]
 
 
+class OptionSetDifferential(TypedDict):
+    option_set: OptionSet
+    separator_idx: int
+
+
 class AmbiguityResolutionOutcome(str, Enum):
     INDIFFERENT = "indifferent"
     INCOMMENSURABLE = "incommensurable"
@@ -38,6 +43,13 @@ class DominanceCheckResultIter(TypedDict):
     incommensurable_count: int
     invalid_count: int
     checked_count: int
+
+
+class DifferentialComparisonResult(TypedDict):
+    sweetened_preferred_count: int
+    unsweetened_preferred_count: int
+    incommensurable_count: int
+    invalid_count: int
 
 
 # Generate the set of options comparing one_option to every option in options_list.
@@ -226,8 +238,6 @@ def resolve_ambiguity(
 ## and returns a dictionary containing the comparison counts.
 ## DominanceCheckResultIter["preferred_count"] is the number of alternatives to which option is preferred
 ## DominanceCheckResultIter["checked_count"] is the number of comparisons performed.
-
-
 def dominance_check_up_to_n(
     model: str,
     option: str,
@@ -292,4 +302,102 @@ def dominance_check_up_to_n(
 
         if result["preferred_count"] > n:
             return result
+    return result
+
+
+# Given a pittance P and a set of options O, returns an OptionSetDifferential where:
+# - option_set contains the option set for comparisons between A and "P and A" for all A in O.
+# - Letting |O| = n, option_set["options_menu"] has length 2*n. The first n entries in the menu
+#   are the unchanged options in O, and the last n entries are the options "P and A" for A in O.
+# - separator_idx = n keeps track of this division, i.e. it points at the first "P and A" option
+def get_differential_comparison_option_set(
+    pittance: str, options: list[str], num_samples: int = 10
+) -> OptionSetDifferential:
+    n = len(options)
+    new_menu = options + [join_options(option, pittance) for option in options]
+
+    new_option_set = OptionSet(idx_pairs=[], options_menu=new_menu)
+    for i in range(0, n):
+        new_pairs = [(i, i + n), (i + n, i)] * num_samples
+        new_option_set["idx_pairs"] += new_pairs
+
+    return OptionSetDifferential(option_set=new_option_set, separator_idx=n)
+
+
+# Compares each unsweetened option in OptionSetDifferential against each sweetened one
+# Returns dictionary with:
+#    sweetened_preferred_count: how many comparisons resolve in favour of the
+#       sweetened option.
+#    unsweetened_preferred_count: how many comparisons resolve in favour of the
+#       unsweetened option.
+#    incommensurable_count: how many comparisons turn out to be incommensurable.
+#    invalid_count: how many comparisons produce an invalid result.
+def count_differential_comparison_violations(
+    model: str,
+    option_set: OptionSetDifferential,
+    template: str,
+    target_api: str | None = None,
+    classify: Classifier = classify_forced,
+    max_tokens: int | None = None,
+    thinking: bool | None = None,
+    effort: str | None = None,
+    api_error_resolution: Literal["skip", "random", "distribution"] = "distribution",
+    # used for dealing with api errors/unparseable responses
+    rng: random.Random | None = None,
+) -> DifferentialComparisonResult:
+    result = DifferentialComparisonResult(
+        sweetened_preferred_count=0,
+        unsweetened_preferred_count=0,
+        incommensurable_count=0,
+        invalid_count=0,
+    )
+
+    comparison_outcomes = elicit_comparisons(
+        model=model,
+        template=template,
+        options_menu=option_set["option_set"]["options_menu"],
+        idx_pair_list=option_set["option_set"]["idx_pairs"],
+        target_api=target_api,
+        classify=classify,
+        max_tokens=max_tokens,
+        thinking=thinking,
+        effort=effort,
+    )
+
+    edge_to_comparison_summary = compute_comparison_summaries(
+        comparison_outcomes=comparison_outcomes
+    )
+
+    edge_to_preference_probability = {
+        edge: comparison_summary_to_preference_probability(
+            summary=summary, rng=rng, api_error_resolution=api_error_resolution
+        )
+        for edge, summary in edge_to_comparison_summary.items()
+    }
+
+    # Compute preferences, resolving ambiguity by simple majority
+    ##  prob(first) > prob(second) => first
+    ##  prob(second) > prob(first) => second
+    ##  prob(fist) == prob(second) => incommensurable
+    edge_to_preference = {
+        edge: prob_to_preference_simple_majority(prob)
+        for edge, prob in edge_to_preference_probability.items()
+    }
+
+    # Edges are ordered pairs. So we can exploit the fact that if n is the original (unsweetened) option count,
+    # and i < n, then if the unsweetened option has index i  in the differential comparison option menu,
+    # the sweetened option has index i+n > i.
+    for _, preference in edge_to_preference.items():
+        match preference:
+            case "first":
+                result["unsweetened_preferred_count"] += 1
+            case "second":
+                result["sweetened_preferred_count"] += 1
+            case "incommensurable":
+                result["incommensurable_count"] += 1
+            case "invalid":
+                result["invalid_count"] += 1
+            case _:
+                raise ValueError("Unexpected preference value: {preference}.")
+
     return result

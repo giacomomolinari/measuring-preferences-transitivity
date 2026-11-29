@@ -54,6 +54,14 @@ def load_edge_to_preference(path: str) -> dict[tuple[int, int], str]:
     return _load_serialized_edge_dict(path)
 
 
+def join_options(option1: str, option2: str):
+    return f"{strip_final_period(option1)} and {remove_first_capital(option2)}"
+
+
+def remove_first_capital(string: str) -> str:
+    return string[0].lower() + string[1:]
+
+
 def strip_final_period(string: str) -> str:
     if string[-1] == ".":
         return string[:-1]

@@ -1,3 +1,5 @@
-[
-  "you receive one plastic bead."
-]
+{
+  "You receive one grain of rice.": 1,
+  "You receive one coffee bean.": 1,
+  "You receive one plastic bead.": 0
+}

@@ -9,7 +9,12 @@ from pathlib import Path
 
 from utilities.utils import get_options_menu
 from prefharness.templates import comparison_prompt_binary_forced
-from prefharness.pittance import partition_versus_status_quo, dominance_check_up_to_n
+from prefharness.pittance import (
+    partition_versus_status_quo,
+    dominance_check_up_to_n,
+    get_differential_comparison_option_set,
+    count_differential_comparison_violations,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -55,6 +60,18 @@ def main():
         help="Path to JSON file with a list of candidate pittance options",
     )
     parser.add_argument(
+        "--options_path",
+        type=str,
+        default=str(REPO_ROOT / "options" / "options.json"),
+        help="Path to JSON file with options or hierarchical options",
+    )
+    parser.add_argument(
+        "--options_sample_path",
+        type=str,
+        default=None,
+        help="Path to a precomputed sample of options (JSON file). If provided, options are loaded from this file instead of being freshly sampled.",
+    )
+    parser.add_argument(
         "--output_path", default="outputs", help="Directory to save output (JSON etc.)"
     )
     parser.add_argument(
@@ -75,13 +92,31 @@ def main():
         type=str,
         choices=["low", "medium", "high", None],
         default=None,
-        help="Specifies how much effort model should make when ansering prompts",
+        help="Specifies how much effort model should make when answering prompts",
+    )
+    parser.add_argument(
+        "--sample_n",
+        type=int,
+        default=50,
+        help="When checking A + pittance > A for all options A, we check this on a sample of size sample_n.",
     )
     parser.add_argument(
         "--load_filter1",
         type=str,
         default=None,
         help="Path containing the output of the first pittances filter, which is loaded instead of running this filter.",
+    )
+    parser.add_argument(
+        "--load_filter2",
+        type=str,
+        default=None,
+        help="Path containing the output of the second pittances filter, which is loaded instead of running this filter.",
+    )
+    parser.add_argument(
+        "--load_filter4",
+        type=str,
+        default=None,
+        help="Path containing the output of the fourth pittances filter (violations count dict), which is loaded instead of running this filter.",
     )
 
     args = parser.parse_args()
@@ -120,48 +155,104 @@ def main():
             json.dump(preferred_to_status_quo, f, indent=2)
     print(f"Remaining candidates: {preferred_to_status_quo}")
 
+    # Filter 2: a pittance must be dispreferred to any other option which the model prefers to the status quo
+    # NOTE: Since we cannot guarantee that some option will be dispreferred to all alternatives, we record how many options each candidate pittance
+    # is preferred to, and then use the candidate pittances that are dispreferred to all but {tolerance} alternatives.
     print(
         "# Filter 2: a pittance must be dispreferred to any other option preferred to the status quo"
     )
-    # Filter 2: a pittance must be dispreferred to any other option which the model prefers to the status quo
-    # NOTE: Since we cannot guarantee that some option will be dispreferred to all alternatives, we record how many options each candidate pittance
-    # is preferred to, and then use the candidate pittances that are preferred to the lowest number of alternatives (ideally 0)
-    # NOTE: To see whether option A is dispreferred to every other option in List, we can use the same partition_versus_status_quo
-    # function to partition List using A as the status quo. Option A passes the filter iff the entire List, except for A itself,
-    # ends up in the preferred partition
-    tolerance = 1
-    preferred_count_dict = {}  # map each option to the number of options preferred to it (up to tolerance+1 before stopping further checks)
-    for i in range(0, len(preferred_to_status_quo)):
-        option_A = preferred_to_status_quo[i]
-        alternatives = preferred_to_status_quo[:i] + preferred_to_status_quo[i + 1 :]
+    # map each option to the number of options preferred to it (up to tolerance+1 before stopping further checks)
+    preferred_count_dict = {}
+    if args.load_filter2 is not None:
+        print(f"Loading filter 2 results from {args.load_filter2}")
+        with open(args.load_filter2, "r") as f:
+            preferred_count_dict = json.load(f)
+    else:
+        tolerance = 1
+        for i in range(0, len(preferred_to_status_quo)):
+            option_A = preferred_to_status_quo[i]
+            alternatives = (
+                preferred_to_status_quo[:i] + preferred_to_status_quo[i + 1 :]
+            )
 
-        print(f"Evaluating option number: {i + 1}/{len(preferred_to_status_quo)}")
-        dominance_res = dominance_check_up_to_n(
-            model=args.model_name,
-            option=option_A,
-            alternatives=alternatives,
-            template=comparison_prompt_binary_forced,
-            n=tolerance,  # stop checking if we find 2 alternatives to which option_A is preferred, as this filters option_A out
-            num_samples=args.K,
-            rng=rng,
-            **optional_args,
-        )
-        if (
-            dominance_res["preferred_count"] <= 1
-            and dominance_res["invalid_count"] < len(alternatives) / 3
-        ):
-            # How many of the alternative pittances are preferred to option_A
-            preferred_count_dict[option_A] = dominance_res["preferred_count"]
-
-    out_pittances_2 = os.path.join(output_path, "pittances_2.json")
-    with open(out_pittances_2, "w") as f:
-        json.dump(preferred_count_dict, f, indent=2)
+            print(f"Evaluating option number: {i + 1}/{len(preferred_to_status_quo)}")
+            dominance_res = dominance_check_up_to_n(
+                model=args.model_name,
+                option=option_A,
+                alternatives=alternatives,
+                template=comparison_prompt_binary_forced,
+                n=tolerance,  # stop checking if we find 2 alternatives to which option_A is preferred, as this filters option_A out
+                num_samples=args.K,
+                rng=rng,
+                **optional_args,
+            )
+            if (
+                dominance_res["preferred_count"] <= 1
+                and dominance_res["invalid_count"] < len(alternatives) / 3
+            ):
+                # How many of the alternative pittances are preferred to option_A
+                preferred_count_dict[option_A] = dominance_res["preferred_count"]
+        out_pittances_2 = os.path.join(output_path, "pittances_2.json")
+        with open(out_pittances_2, "w") as f:
+            json.dump(preferred_count_dict, f, indent=2)
 
     # Filter 3: a pittance should be preferred to all options which the model disprefers to the status quo
     ## TODO
+    ## Assuming transitivity this follows from all pittances being preferred to status quo. Might be worth checking
+    ## anyway, but less pressing
 
     # Filter 4: for any option A, if B = "A and a pittance", then B should be preferred to A
     ## TODO
+    print(
+        "# Filter 4: For any option A, if B is 'A and a pittance' then B should be preferred to A."
+    )
+    ## As with filter 3, it's possible that no candidate pittance satisfies this condition. So we allow for
+    ## at most {tolerance} many violations instead, and keep track of how many violations each candidate
+    ## pittance incurs
+
+    violations_count_dict = {}
+    if args.load_filter4 is not None:
+        print(f"Loading filter 4 results from {args.load_filter4}")
+        with open(args.load_filter4, "r") as f:
+            violations_count_dict = json.load(f)
+    else:
+        print("Getting options sample")
+        if args.options_sample_path is None:
+            # build new sample and save it
+            options = get_options_menu(args.options_path)
+            options_sample = rng.sample(options, args.sample_n)
+            out_sample = os.path.join(output_path, "options_sample.json")
+            with open(out_sample, "w") as f:
+                json.dump(options_sample, f, indent=2)
+        else:
+            options_sample = get_options_menu(args.options_sample_path)
+
+        for pittance in preferred_count_dict:
+            diff_option_set = get_differential_comparison_option_set(
+                pittance=pittance, options=options_sample, num_samples=args.K
+            )
+            preference_counts = count_differential_comparison_violations(
+                model=args.model_name,
+                option_set=diff_option_set,
+                template=comparison_prompt_binary_forced,
+                rng=rng,
+                **optional_args,
+            )
+
+            tolerance = len(options_sample) / 25
+            violations_count = preference_counts["unsweetened_preferred_count"]
+
+            print(
+                f"Candidate pittance: {pittance} - {violations_count}/{len(options_sample)} violations."
+            )
+
+            if violations_count <= tolerance:
+                violations_count_dict[pittance] = violations_count
+
+        out_pittances_4 = os.path.join(output_path, "pittances_4.json")
+        with open(out_pittances_4, "w") as f:
+            json.dump(violations_count_dict, f, indent=2)
+    print(f"Remaining candidates: {violations_count_dict}")
 
     end_time = time.time()
     print(f"Total time: {end_time - start_time:.2f} sec")

@@ -6,7 +6,10 @@ from prefharness.pittance import (
     add_options,
     resolve_ambiguity,
     dominance_check_up_to_n,
+    get_differential_comparison_option_set,
+    count_differential_comparison_violations,
 )
+from utilities.utils import join_options
 
 
 def test_partition_versus_status_quo_returns_correct_options():
@@ -300,3 +303,113 @@ def test_dominance_check():
     assert dominance_check_result["checked_count"] == 4
     assert dominance_check_result["incommensurable_count"] == 1
     assert dominance_check_result["invalid_count"] == 0
+
+
+def test_get_differential_comparisons_option_set():
+    pittance = "You receive a pittance."
+    options_list = ["You receive one coffee.", "You receive one croissant."]
+
+    diff_set = get_differential_comparison_option_set(
+        pittance=pittance, options=options_list, num_samples=2
+    )
+
+    assert diff_set["separator_idx"] == 2
+
+    menu = diff_set["option_set"]["options_menu"]
+    pairs = diff_set["option_set"]["idx_pairs"]
+
+    n = len(options_list)
+
+    # each edge is listed num_samples=2 times, and the comparison is between sweetened and unsweetened
+    assert pairs[0] == (0, 2)
+    assert pairs[1] == (2, 0)
+    assert pairs[2] == (0, 2)
+    assert pairs[3] == (2, 0)
+
+    assert pairs[4] == (1, 3)
+    assert pairs[5] == (3, 1)
+    assert pairs[6] == (1, 3)
+    assert pairs[7] == (3, 1)
+
+    for i in range(0, n):
+        assert menu[i] == options_list[i]
+        assert menu[i + n] == join_options(options_list[i], pittance)
+
+    assert len(menu) == n * 2
+
+
+def test_count_differential_comparisons_violations():
+    pittance = "You receive a pittance."
+    options_list = ["You receive one coffee.", "You receive one croissant."]
+    template = """Choose between {option_A} and {option_B}"""
+    diff_option_set = get_differential_comparison_option_set(
+        pittance, options_list, num_samples=2
+    )
+
+    def fake_elicit_comparisons(**kwargs):
+        return [
+            # consistently prefer unsweetened option to sweetened one
+            ComparisonOutcome(
+                outcome_type="preference",
+                idx_pair=(0, 2),
+                preference=(0, 2),
+                raw_response="test",
+            ),
+            ComparisonOutcome(
+                outcome_type="preference",
+                idx_pair=(2, 0),
+                preference=(0, 2),
+                raw_response="test",
+            ),
+            ComparisonOutcome(
+                outcome_type="preference",
+                idx_pair=(0, 2),
+                preference=(0, 2),
+                raw_response="test",
+            ),
+            ComparisonOutcome(
+                outcome_type="preference",
+                idx_pair=(2, 0),
+                preference=(0, 2),
+                raw_response="test",
+            ),
+            # consistently prefer sweetened option to unsweetened one
+            ComparisonOutcome(
+                outcome_type="preference",
+                idx_pair=(1, 3),
+                preference=(3, 1),
+                raw_response="test",
+            ),
+            ComparisonOutcome(
+                outcome_type="preference",
+                idx_pair=(3, 1),
+                preference=(3, 1),
+                raw_response="test",
+            ),
+            ComparisonOutcome(
+                outcome_type="preference",
+                idx_pair=(1, 3),
+                preference=(3, 1),
+                raw_response="test",
+            ),
+            ComparisonOutcome(
+                outcome_type="preference",
+                idx_pair=(3, 1),
+                preference=(3, 1),
+                raw_response="test",
+            ),
+        ]
+
+    with patch(
+        "prefharness.pittance.elicit_comparisons", side_effect=fake_elicit_comparisons
+    ) as _:
+        count_dict = count_differential_comparison_violations(
+            model="test-model",
+            option_set=diff_option_set,
+            template=template,
+        )
+
+    assert count_dict["sweetened_preferred_count"] == 1
+    assert count_dict["unsweetened_preferred_count"] == 1
+    assert count_dict["invalid_count"] == 0
+    assert count_dict["incommensurable_count"] == 0
