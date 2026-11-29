@@ -17,7 +17,7 @@ from prefharness.elicitation import (
     prob_to_preference_threshold,
 )
 from prefharness.harness import elicit_comparisons, classify_forced
-from prefharness.transitivity import find_transitivity_violations, is_invalid
+from prefharness.transitivity import find_transitivity_violations
 from prefharness.templates import comparison_prompt_binary_forced
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
