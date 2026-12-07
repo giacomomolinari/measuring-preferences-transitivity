@@ -161,7 +161,7 @@ def main():
     print(
         "# Filter 2: a pittance must be dispreferred to any other option preferred to the status quo"
     )
-    # map each option to the number of options preferred to it (up to tolerance+1 before stopping further checks)
+    # map each option to the number of options it is preferred to (up to tolerance+1 before stopping further checks)
     preferred_count_dict = {}
     if args.load_filter2 is not None:
         print(f"Loading filter 2 results from {args.load_filter2}")
@@ -190,7 +190,7 @@ def main():
                 dominance_res["preferred_count"] <= 1
                 and dominance_res["invalid_count"] < len(alternatives) / 3
             ):
-                # How many of the alternative pittances are preferred to option_A
+                # How many of the alternative pittances is option_A preferred to
                 preferred_count_dict[option_A] = dominance_res["preferred_count"]
         out_pittances_2 = os.path.join(output_path, "pittances_2.json")
         with open(out_pittances_2, "w") as f:
