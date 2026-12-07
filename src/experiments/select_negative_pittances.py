@@ -110,8 +110,16 @@ def main():
         default=None,
         help="Path containing the output of the fourth negative pittances filter (violations count dict), which is loaded instead of running this filter.",
     )
+    parser.add_argument(
+        "--filter2_tolerance",
+        type=int,
+        default=1,
+        help="Tolerance for violations in filter 2. That is, candidate negative pittances with more than this number of violations are ruled out.",
+    )
 
     args = parser.parse_args()
+    if args.filter2_tolerance < 0:
+        parser.error("--filter2_tolerance must be non-negative.")
     overrides = {
         "max_tokens": args.max_tokens,
         "thinking": args.thinking,
@@ -163,8 +171,8 @@ def main():
         with open(args.load_filter2, "r") as f:
             dispreferred_count_dict = json.load(f)
     else:
-        tolerance = 1
-        for i in range(0, len(dispreferred_to_status_quo)):
+        tolerance = args.filter2_tolerance
+        for i in range(len(dispreferred_to_status_quo)):
             option_A = dispreferred_to_status_quo[i]
             alternatives = (
                 dispreferred_to_status_quo[:i] + dispreferred_to_status_quo[i + 1 :]
@@ -239,7 +247,10 @@ def main():
 
             tolerance = len(options_sample) / 25
             # for a negative pittance, a violation is the soured option being preferred to the original one
-            violations_count = preference_counts["sweetened_preferred_count"]
+            violations_count = (
+                preference_counts["sweetened_preferred_count"]
+                + preference_counts["incommensurable_count"]
+            )
 
             print(
                 f"Candidate negative pittance: {negative_pittance} - {violations_count}/{len(options_sample)} violations."
