@@ -8,7 +8,7 @@ My project aims to elicit the preferences of AI models and assess them for trans
 
 Much of the code is based on the original [emergent-values](https://github.com/centerforaisafety/emergent-values) repo. The harness used to interact with various API clients uniformly, and to present them with decision prompts, was adapted from my existing (prefharness)[https://github.com/giacomomolinari/prefharness] repo.
 
-You can read more about each point in my experiment report (TBD).
+You can read more about each point in my [Experiment Report](https://docs.google.com/document/d/15Jxs01Pp3SRr3L-_Gu7PL-RLbFKZxTYFBAe98GY--Eo/edit?usp=sharing).
 
 ## Repo structure
 
