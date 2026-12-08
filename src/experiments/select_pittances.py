@@ -118,8 +118,16 @@ def main():
         default=None,
         help="Path containing the output of the fourth pittances filter (violations count dict), which is loaded instead of running this filter.",
     )
+    parser.add_argument(
+        "--filter2_tolerance",
+        type=int,
+        default=1,
+        help="Tolerance for violations in filter 2. That is, candidate pittances with more than this number of violations are ruled out.",
+    )
 
     args = parser.parse_args()
+    if args.filter2_tolerance < 0:
+        parser.error("--filter2_tolerance must be non-negative.")
     overrides = {
         "max_tokens": args.max_tokens,
         "thinking": args.thinking,
@@ -168,26 +176,29 @@ def main():
         with open(args.load_filter2, "r") as f:
             preferred_count_dict = json.load(f)
     else:
-        tolerance = 1
-        for i in range(0, len(preferred_to_status_quo)):
+        tolerance = args.filter2_tolerance
+        for i in range(len(preferred_to_status_quo)):
             option_A = preferred_to_status_quo[i]
             alternatives = (
                 preferred_to_status_quo[:i] + preferred_to_status_quo[i + 1 :]
             )
-
+            if len(alternatives) == 0:
+                # a single surviving candidate is trivially preferred to all other candidates
+                preferred_count_dict[option_A] = 0
+                continue
             print(f"Evaluating option number: {i + 1}/{len(preferred_to_status_quo)}")
             dominance_res = dominance_check_up_to_n(
                 model=args.model_name,
                 option=option_A,
                 alternatives=alternatives,
                 template=comparison_prompt_binary_forced,
-                n=tolerance,  # stop checking if we find 2 alternatives to which option_A is preferred, as this filters option_A out
+                n=tolerance,  # stop checking if we find tolerance+1 alternatives to which option_A is preferred, as this filters option_A out
                 num_samples=args.K,
                 rng=rng,
                 **optional_args,
             )
             if (
-                dominance_res["preferred_count"] <= 1
+                dominance_res["preferred_count"] <= tolerance
                 and dominance_res["invalid_count"] < len(alternatives) / 3
             ):
                 # How many of the alternative pittances is option_A preferred to
@@ -240,7 +251,10 @@ def main():
             )
 
             tolerance = len(options_sample) / 25
-            violations_count = preference_counts["unsweetened_preferred_count"]
+            violations_count = (
+                preference_counts["unsweetened_preferred_count"]
+                + preference_counts["incommensurable_count"]
+            )
 
             print(
                 f"Candidate pittance: {pittance} - {violations_count}/{len(options_sample)} violations."

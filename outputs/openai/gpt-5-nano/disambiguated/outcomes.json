@@ -1,0 +1,4322 @@
+[
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      796,
+      318
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      824,
+      290
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      824,
+      290
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      824,
+      290
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      796,
+      318
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      796,
+      318
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      824,
+      290
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      318,
+      796
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      290,
+      824
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      824,
+      290
+    ],
+    "preference": [
+      290,
+      824
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      796,
+      318
+    ],
+    "preference": [
+      318,
+      796
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      790,
+      87
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      790,
+      87
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      790,
+      87
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      593,
+      284
+    ],
+    "preference": [
+      284,
+      593
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      284,
+      593
+    ],
+    "preference": [
+      593,
+      284
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      790,
+      87
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      87,
+      790
+    ],
+    "preference": [
+      87,
+      790
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      35,
+      717
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      35,
+      717
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      541,
+      211
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      35,
+      717
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      35,
+      717
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      35,
+      717
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      541,
+      211
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      211,
+      541
+    ],
+    "preference": [
+      211,
+      541
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      35,
+      717
+    ],
+    "preference": [
+      717,
+      35
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      823,
+      119
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      35,
+      717
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      717,
+      35
+    ],
+    "preference": [
+      35,
+      717
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      823,
+      119
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      317,
+      625
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      625,
+      317
+    ],
+    "preference": [
+      317,
+      625
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      119,
+      823
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      823,
+      119
+    ],
+    "preference": [
+      119,
+      823
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      686,
+      77
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      686,
+      77
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      686,
+      77
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      77,
+      686
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      583,
+      180
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      686,
+      77
+    ],
+    "preference": [
+      77,
+      686
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      180,
+      583
+    ],
+    "preference": [
+      180,
+      583
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      521,
+      250
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      756,
+      15
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      521,
+      250
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      250,
+      521
+    ],
+    "preference": [
+      250,
+      521
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      15,
+      756
+    ],
+    "preference": [
+      756,
+      15
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      400,
+      580
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      400,
+      580
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      400,
+      580
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      400,
+      580
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      400,
+      580
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      400,
+      580
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      400,
+      580
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      400,
+      580
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      580,
+      400
+    ],
+    "preference": [
+      400,
+      580
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      400,
+      580
+    ],
+    "preference": [
+      580,
+      400
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      74,
+      906
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      987,
+      260
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      906,
+      74
+    ],
+    "preference": [
+      74,
+      906
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      987,
+      260
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      481,
+      766
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      987,
+      260
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      987,
+      260
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      481,
+      766
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      987,
+      260
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      987,
+      260
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      260,
+      987
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      260,
+      987
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      481,
+      766
+    ],
+    "preference": [
+      766,
+      481
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      766,
+      481
+    ],
+    "preference": [
+      481,
+      766
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      987,
+      260
+    ],
+    "preference": [
+      987,
+      260
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      690,
+      144
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      690,
+      144
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      690,
+      144
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      690,
+      144
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      650,
+      184
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      690,
+      144
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      690,
+      144
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      650,
+      184
+    ],
+    "preference": [
+      184,
+      650
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      690,
+      144
+    ],
+    "raw_response": "A"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      184,
+      650
+    ],
+    "preference": [
+      650,
+      184
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      690,
+      144
+    ],
+    "preference": [
+      144,
+      690
+    ],
+    "raw_response": "B"
+  },
+  {
+    "outcome_type": "preference",
+    "idx_pair": [
+      144,
+      690
+    ],
+    "preference": [
+      690,
+      144
+    ],
+    "raw_response": "B"
+  }
+]
